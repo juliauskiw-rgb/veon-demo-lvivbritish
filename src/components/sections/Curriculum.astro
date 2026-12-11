@@ -1,0 +1,91 @@
+---
+// The only dark band: two parallel programme lines, terminals = two documents, branch = universities.
+// Facts: C-006, C-025, C-029…C-031, C-036, C-038, C-039.
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { NOTE } from "../../data/site";
+
+const stops = ["Pre-school", "1–4 класи", "5–9 класи", "10–11 класи"];
+const lines = [
+  { key: "nush", name: "НУШ", text: "Українська державна програма: ДПА, НМТ", stops, end: "Український документ" },
+  { key: "cam", name: "Cambridge", text: "Cambridge International Curriculum: Key Stage 1–3, IGCSE", stops, end: "Британський сертифікат" },
+];
+---
+<Section id="curriculum" class="section curriculum on-dark">
+  <div class="container">
+    <div class="cur__head">
+      <h2>Дві програми — два документи</h2>
+      <p>Навчання українською та англійською. Програма Cambridge інтегрована в українську державну, тож випускник отримує обидва документи.</p>
+    </div>
+
+    <div class="cur__map" data-reveal>
+      {lines.map((l) => (
+        <div class:list={["cur-line", `cur-line--${l.key}`]}>
+          <h3 class="cur-line__name">{l.name}</h3>
+          <p class="cur-line__text">{l.text}</p>
+          <ol class="cur-line__stops" aria-label={`Етапи програми ${l.name}`}>
+            {l.stops.map((s) => <li>{s}</li>)}
+          </ol>
+          <p class="cur-line__end">{l.end}</p>
+        </div>
+      ))}
+      <div class="cur__branch">
+        <p class="cur__branch-title">Підготовка до вступу в університети</p>
+        <ul>
+          <li>України</li>
+          <li>Великої Британії</li>
+          <li>Європи</li>
+        </ul>
+        <p class="cur__branch-note">Окремо: супровід вступу до шкіл і університетів Великої Британії.</p>
+      </div>
+    </div>
+
+    <div class="cur__proof">
+      <p>Ліцензії ЛОДА від 05.09.2023 на дошкільну, початкову, базову, повну середню і позашкільну освіту</p>
+      <p>Сертифікат Cambridge International UA019 від 06.12.2023</p>
+      <FutureLink note={NOTE}>Ліцензії та документи</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.curriculum) { background: var(--color-brand-dark); color: var(--color-on-dark); }
+  .cur__head { display: grid; gap: var(--sp-3); max-width: 52rem; margin-bottom: var(--sp-8); }
+  .cur__head p { color: var(--color-muted-on-dark); font-size: var(--fs-md); line-height: 1.45; }
+
+  .cur__map { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6) var(--sp-4); }
+  .cur-line { --c: var(--color-nush-on-dark); display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--sp-3); align-content: start; }
+  .cur-line--cam { --c: var(--color-cam-on-dark); }
+  .cur-line__name { color: var(--c); font-size: var(--fs-lg); }
+  .cur-line__text { font-size: var(--fs-xs); color: var(--color-muted-on-dark); min-height: 3em; }
+  .cur-line__stops { list-style: none; position: relative; display: grid; gap: var(--sp-4); padding: var(--sp-2) 0 var(--sp-2) var(--sp-8); }
+  .cur-line__stops::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: var(--line-prog); border-radius: var(--line-prog); background: var(--c); }
+  .cur-line__stops li { position: relative; font: 600 var(--fs-md)/1.2 var(--font-display); }
+  .cur-line__stops li::before { content: ""; position: absolute; left: calc(-1 * var(--sp-8) + 3px); top: 50%; width: 18px; height: 18px; border-radius: 50%; background: var(--color-brand-dark); border: 4px solid var(--c); transform: translateY(-50%); }
+  .cur-line__end { font: 800 var(--fs-md)/1.15 var(--font-display); padding: var(--sp-3) var(--sp-4); border: 3px solid var(--color-on-dark); border-radius: var(--radius); }
+  .cur__branch { grid-column: 1 / -1; display: grid; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--color-rule-on-dark); }
+  .cur__branch-title { font-weight: 700; }
+  .cur__branch ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); font: 800 var(--fs-lg)/1.1 var(--font-display); }
+  .cur__branch-note { color: var(--color-muted-on-dark); font-size: var(--fs-xs); }
+
+  .cur__proof { display: grid; gap: var(--sp-4); justify-items: start; margin-top: var(--sp-12); padding-top: var(--sp-8); border-top: 1px solid var(--color-rule-on-dark); }
+  .cur__proof p { font: 700 var(--fs-lg)/1.15 var(--font-display); max-width: 30em; }
+
+  @media (min-width: 900px) {
+    .cur__map { grid-template-columns: 1fr; gap: var(--sp-12); }
+    .cur-line { grid-template-columns: 11rem 1fr 13rem; grid-template-rows: auto auto; column-gap: var(--sp-6); row-gap: var(--sp-2); align-items: center; }
+    .cur-line__name { grid-column: 1; grid-row: 1 / 3; }
+    .cur-line__text { grid-column: 2 / 4; grid-row: 1; min-height: 0; font-size: var(--fs-base); }
+    .cur-line__stops { grid-column: 2; grid-row: 2; grid-template-columns: repeat(4, 1fr); gap: 0; padding: var(--sp-8) 0 0; }
+    .cur-line__stops::before { left: 0; right: calc(-1 * var(--sp-6)); top: 0; bottom: auto; width: auto; height: var(--line-prog); }
+    .cur-line__stops li { padding-right: var(--sp-2); }
+    .cur-line__stops li::before { left: 0; top: calc(-1 * var(--sp-8) + 5px); transform: translateY(-50%); }
+    .cur-line__end { grid-column: 3; grid-row: 2; align-self: start; margin-top: calc(-1 * var(--sp-3)); }
+    .cur__branch { grid-template-columns: 11rem 1fr; column-gap: var(--sp-6); align-items: baseline; border-top: 0; padding-top: 0; }
+    .cur__branch-title { grid-column: 1; }
+    .cur__branch ul { grid-column: 2; }
+    .cur__branch-note { grid-column: 2; }
+    .cur__proof { grid-template-columns: 1fr 1fr; align-items: end; column-gap: var(--gap); }
+    .cur__proof :global(.future-link) { grid-column: 1; }
+  }
+</style>

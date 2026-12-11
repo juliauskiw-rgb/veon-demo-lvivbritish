@@ -1,0 +1,56 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, phones, telegram } from "../data/site";
+---
+<header class="site-header" data-rec="R-301">
+  <div class="container site-header__row">
+    <a class="site-header__logo" href="#top" aria-label="Lviv British School — на початок сторінки">
+      <img src="/brand/logo-LBS-dark-trim.png" alt="Lviv British School" width="334" height="28" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone tnum" href={phones.main.href}>{phones.main.display}</a>
+      <a class="btn btn--primary btn--sm site-header__call" href={phones.main.href} data-rec="R-310">
+        <Icon name="phone" size={18} /><span>Подзвонити</span>
+      </a>
+      <a class="icon-btn site-header__tg" href={telegram} rel="noopener" target="_blank" aria-label="Написати в Telegram">
+        <Icon name="telegram" />
+      </a>
+      <div class="lang" aria-label="Мова сайту" role="group">
+        <span class="lang__current" aria-current="true">UA</span>
+        <FutureLink note="Англійська версія — у повній версії сайту" class="lang__en">EN</FutureLink>
+      </div>
+      <a class="btn btn--primary btn--icon site-header__phone-round" href={phones.main.href} aria-label={`Подзвонити: ${phones.main.display}`}>
+        <Icon name="phone" />
+      </a>
+      <button class="icon-btn site-header__burger" type="button" popovertarget="mobile-menu" aria-controls="mobile-menu" aria-label="Відкрити меню">
+        <Icon name="menu" size={26} />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" popover data-rec="R-301,R-307" aria-label="Меню">
+    <div class="mobile-menu__top">
+      <span class="mobile-menu__title">Lviv British School</span>
+      <button class="icon-btn mobile-menu__close" type="button" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Закрити меню">
+        <Icon name="close" size={26} />
+      </button>
+    </div>
+    <nav aria-label="Розділи сторінки (меню)">
+      <ul class="mobile-menu__list">
+        {nav.map((item) => <li><a href={item.href} data-close-menu>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a class="btn btn--primary btn--block" href={phones.main.href}><Icon name="phone" size={20} /><span>Подзвонити</span></a>
+      <a class="btn btn--ghost-dark btn--block" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" size={20} /><span>Telegram</span></a>
+    </div>
+  </div>
+</header>

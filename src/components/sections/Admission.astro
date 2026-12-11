@@ -1,0 +1,94 @@
+---
+// 5/7: sticky heading with real channels, ordered list of the 6 steps. Facts: C-027, C-026, C-040, emails[1].
+// C-010 («англійська не обов'язкова») stays hidden until the school confirms it (concept §5).
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import Icon from "../Icon.astro";
+import { phones, emails, telegram, NOTE } from "../../data/site";
+
+const steps = [
+  { title: "Ознайомлення з сайтом", text: null },
+  { title: "Анкета", text: null },
+  { title: "Запрошення на тест на e-mail", text: null },
+  { title: "Тест до 35 хвилин", text: null },
+  { title: "Співбесіда з адміністрацією", text: null },
+  { title: "Річний договір", text: null },
+];
+---
+<Section id="admission" rec="R-304" class="section">
+  <div class="container adm">
+    <div class="adm__aside">
+      <div class="adm__sticky">
+        <h2>Вступ у 6 кроків</h2>
+        <div class="adm__channels" data-rec="R-310">
+          <a class="btn btn--primary" href={phones.main.href}><Icon name="phone" size={20} /><span>Подзвонити</span></a>
+          <a class="adm__phone tnum" href={phones.main.href}>{phones.main.display}</a>
+          <a class="btn btn--secondary" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" size={20} /><span>Telegram</span></a>
+          <a class="text-link adm__mail" href={`mailto:${emails.apply}`}>{emails.apply}</a>
+        </div>
+        <p class="adm__price">Вартість навчання — уточніть за телефоном.</p>
+      </div>
+    </div>
+
+    <div class="adm__main">
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step">
+            <span class="step__num tnum" aria-hidden="true">{i + 1}</span>
+            <div class="step__body">
+              <h3>{s.title}</h3>
+              {s.text && <p>{s.text}</p>}
+              {i === 1 && (
+                <div class="step__form">
+                  <FutureLink note={NOTE} variant="button">Онлайн-заявка з'явиться у повній версії сайту</FutureLink>
+                  <p>Зараз — за телефоном <a class="text-link tnum" href={phones.main.href}>{phones.main.display}</a> або на <a class="text-link" href={`mailto:${emails.apply}`}>{emails.apply}</a></p>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="adm__trial">
+        <h3>Пробний день</h3>
+        <p>Подарунковий сертифікат на пробний день: уроки за двома програмами, гурток, басейн і пробне вступне тестування.</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .adm { display: grid; gap: var(--sp-8); }
+  .adm__sticky { display: grid; gap: var(--sp-6); justify-items: start; }
+  .adm__channels { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: var(--sp-3); width: 100%; }
+  .adm__phone, .adm__mail { grid-column: 1 / -1; }
+  .adm__channels .btn { padding-inline: var(--sp-3); }
+  .adm__phone { font-weight: 700; font-size: var(--fs-md); text-decoration: none; }
+  .adm__phone:hover { text-decoration: underline; }
+  .adm__mail { overflow-wrap: anywhere; }
+  .adm__price { color: var(--color-muted); }
+
+  .steps { list-style: none; display: grid; }
+  .step { display: grid; grid-template-columns: 2.75rem 1fr; gap: var(--sp-3); padding-block: var(--sp-3); border-top: 1px solid var(--color-rule); }
+  .step__num { font: 800 var(--fs-xl)/0.9 var(--font-display); color: var(--color-text); }
+  .step__body { display: grid; gap: var(--sp-2); align-content: start; padding-top: var(--sp-1); }
+  .step__body h3 { font-size: var(--fs-md); }
+  .step__body p { color: var(--color-muted); }
+  .step__form { display: grid; gap: var(--sp-3); justify-items: start; margin-top: var(--sp-2); }
+  .step__form p { color: var(--color-text); }
+  .step__form :global(.future-link__note) { white-space: normal; width: max-content; max-width: 16rem; }
+
+  .adm__trial { display: grid; gap: var(--sp-2); margin-top: var(--sp-6); padding: var(--sp-4) var(--sp-6); border: 2px solid var(--color-text); border-radius: var(--radius); }
+  .adm__trial h3 { font-size: var(--fs-lg); }
+
+  @media (min-width: 640px) {
+    .adm__channels { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); }
+    .adm__mail { flex-basis: 100%; }
+  }
+  @media (min-width: 900px) {
+    .adm { grid-template-columns: 5fr 7fr; gap: var(--gap); }
+    .adm__sticky { position: sticky; top: calc(var(--header-h) + var(--sp-8)); padding-right: var(--sp-8); }
+    .step { grid-template-columns: 5rem 1fr; gap: var(--sp-6); padding-block: var(--sp-6); }
+    .step__num { font-size: var(--fs-xl); }
+    .step__body h3 { font-size: var(--fs-lg); }
+  }
+</style>

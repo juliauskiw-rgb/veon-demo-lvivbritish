@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+import { phones, telegram } from "../data/site";
+---
+<div class="call-bar" data-rec="R-307">
+  <a class="call-bar__call" href={phones.main.href}><Icon name="phone" size={20} /><span>Подзвонити</span></a>
+  <a class="call-bar__tg" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" size={20} /><span>Telegram</span></a>
+</div>

@@ -1,0 +1,38 @@
+---
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import HeroDiagram from "../HeroDiagram.astro";
+import { phones, telegram } from "../../data/site";
+---
+<Section id="hero" rec="R-300,M-R003,R-500" class="hero">
+  <div class="container">
+    <h1 class="hero__title">Приватна британська школа у Львові, де НУШ і Cambridge ідуть поруч</h1>
+    <p class="hero__lead lead">Pre-school 4–6 років і 1–11 класи, повний день 08:00–19:00, український і британський сертифікати</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary hero__call" href={phones.main.href} data-rec="R-310"><Icon name="phone" size={20} /><span>Подзвонити</span></a>
+      <a class="hero__phone tnum" href={phones.main.href}>{phones.main.display}</a>
+      <a class="btn btn--secondary hero__tg" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" size={20} /><span>Написати в Telegram</span></a>
+    </div>
+    <HeroDiagram />
+  </div>
+</Section>
+
+<style>
+  :global(.hero) { padding-block: var(--sp-8) var(--sp-12); }
+  .hero__title { max-width: 12.5em; }
+  .hero__lead { margin-top: var(--sp-4); max-width: 34em; }
+  .hero__actions { display: grid; gap: var(--sp-3); margin-top: var(--sp-6); }
+  .hero__phone { display: none; font-weight: 700; font-size: var(--fs-md); text-decoration: none; }
+  .hero__phone:hover { text-decoration: underline; }
+  @media (min-width: 640px) {
+    .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-6); }
+    .hero__phone { display: inline; }
+  }
+  @media (min-width: 1100px) {
+    :global(.hero) { padding-block: var(--sp-12) var(--sp-16); }
+    .hero__title { max-width: 14em; }
+    .hero__lead { margin-top: var(--sp-4); max-width: 48em; }
+    .hero__actions { margin-top: var(--sp-8); }
+    .hero :global(.hero-diagram) { margin-top: var(--sp-12); }
+  }
+</style>

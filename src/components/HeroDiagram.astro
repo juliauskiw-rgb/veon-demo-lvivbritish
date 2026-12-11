@@ -1,0 +1,85 @@
+---
+// Signature diagram: 8 bus routes converge into the station "Чупринки, 130", two programme lines leave it
+// and pass Pre-school, 1–4, 5–9, 10–11 to the terminus "two documents". Facts: C-032, C-001, C-006, C-028…C-031, C-036.
+// Real text inside SVG; role="img" + desc carry the same content for screen readers.
+import { routes, address } from "../data/site";
+
+const c = 156; // station y
+const sx = 470; // station x
+const ys = routes.map((_, i) => 44 + i * 32);
+const routePaths = ys.map((y) => { const d = Math.abs(c - y); return `M188 ${y} H${sx - d} L${sx} ${c}`; });
+const stages = [
+  { x: 640, label: "Pre-school 4–6" },
+  { x: 760, label: "1–4 класи" },
+  { x: 880, label: "5–9 класи" },
+  { x: 1000, label: "10–11 класи" },
+];
+// compact (mobile) version
+const mx = 175;
+const my = 104;
+const mXs = routes.map((_, i) => 18 + i * 45);
+const desc = `8 маршрутів шкільного автобуса — ${routes.join(", ")} — сходяться в школу на ${address.short}. Звідти поруч ідуть дві програми, НУШ і Cambridge, через Pre-school для 4–6 років, 1–4, 5–9 і 10–11 класи до двох документів: українського і британського.`;
+---
+<div class="hero-diagram">
+  <svg class="hero-diagram__wide diagram" viewBox="0 0 1200 300" role="img" aria-labelledby="hd-title hd-desc">
+    <title id="hd-title">Схема: усі лінії сходяться на {address.short}</title>
+    <desc id="hd-desc">{desc}</desc>
+    <g class="diagram__draw">
+      <text class="dg-caption" x="0" y="14">8 маршрутів шкільного автобуса</text>
+      {routes.map((r, i) => (
+        <g class="dg-route">
+          <text class="dg-label" x="176" y={ys[i] + 5} text-anchor="end">{r}</text>
+          <path class="dg-line" d={routePaths[i]} />
+        </g>
+      ))}
+      <path class="dg-prog dg-prog--nush" d={`M${sx} ${c} L${sx + 40} ${c - 40} H1040`} />
+      <path class="dg-prog dg-prog--cam" d={`M${sx} ${c} L${sx + 40} ${c + 40} H1040`} />
+      {stages.map((s) => (
+        <g>
+          <text class="dg-stage" x={s.x} y="96" text-anchor="middle">{s.label}</text>
+          <circle class="dg-stop dg-stop--nush" cx={s.x} cy={c - 40} r="7" />
+          <circle class="dg-stop dg-stop--cam" cx={s.x} cy={c + 40} r="7" />
+        </g>
+      ))}
+      <text class="dg-name dg-name--nush" x="700" y="141">НУШ</text>
+      <text class="dg-name dg-name--cam" x="700" y="182">Cambridge</text>
+      <rect class="dg-terminus" x="1032" y="106" width="16" height="100" rx="8" />
+      <text class="dg-end" x="1064" y="134">Два документи:</text>
+      <text class="dg-end-sub" x="1064" y="160">український</text>
+      <text class="dg-end-sub" x="1064" y="184">і британський</text>
+    </g>
+    <g class="diagram__station">
+      <circle class="dg-ring" cx={sx} cy={c} r="17" />
+      <text class="dg-station" x={sx + 52} y={c + 7}>{address.short}</text>
+    </g>
+  </svg>
+
+  <svg class="hero-diagram__compact diagram" viewBox="0 0 350 236" role="img" aria-labelledby="hdc-title hdc-desc">
+    <title id="hdc-title">Схема: 8 маршрутів шкільного автобуса сходяться на {address.short}</title>
+    <desc id="hdc-desc">{desc}</desc>
+    <g class="diagram__draw diagram__draw--down">
+      {mXs.map((x) => <path class="dg-line" d={`M${x} 2 V20 L${mx} ${my}`} />)}
+      <path class="dg-prog dg-prog--nush" d={`M${mx - 9} ${my} V236`} />
+      <path class="dg-prog dg-prog--cam" d={`M${mx + 9} ${my} V236`} />
+      <text class="dg-label" x={mx - 30} y={my + 30} text-anchor="end">8 маршрутів</text>
+      <text class="dg-label" x={mx - 30} y={my + 50} text-anchor="end">шкільного автобуса</text>
+      <text class="dg-name dg-name--nush" x={mx - 26} y="222" text-anchor="end">НУШ</text>
+      <text class="dg-name dg-name--cam" x={mx + 26} y="222">Cambridge</text>
+    </g>
+    <g class="diagram__station">
+      <circle class="dg-ring" cx={mx} cy={my} r="15" />
+      <text class="dg-station" x={mx + 30} y={my + 36}>{address.short}</text>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .hero-diagram { margin-top: var(--sp-12); }
+  .hero-diagram__wide { display: none; width: 100%; height: auto; }
+  .hero-diagram__compact { width: 100%; max-width: 30rem; height: auto; }
+  @media (min-width: 1024px) {
+    .hero-diagram { margin-top: var(--sp-16); }
+    .hero-diagram__wide { display: block; }
+    .hero-diagram__compact { display: none; }
+  }
+</style>

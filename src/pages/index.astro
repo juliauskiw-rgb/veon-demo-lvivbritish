@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import Hero from "../components/sections/Hero.astro";
+import Programs from "../components/sections/Programs.astro";
+import Curriculum from "../components/sections/Curriculum.astro";
+import Day from "../components/sections/Day.astro";
+import Campus from "../components/sections/Campus.astro";
+import Logistics from "../components/sections/Logistics.astro";
+import Admission from "../components/sections/Admission.astro";
+import Support from "../components/sections/Support.astro";
+import Contacts from "../components/sections/Contacts.astro";
+import { address, phones, emails, socials, legalName } from "../data/site";
+
+const title = "Приватна британська школа у Львові — НУШ і Cambridge, 1–11 класи | Lviv British School";
+const description = "Школа повного дня 08:00–19:00 у Львові: НУШ і Cambridge, Pre-school 4–6 і 1–11 класи, два сертифікати, басейн, автобус 8 маршрутів. Подзвоніть: +380 96 625 11 33";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Lviv British School",
+  legalName,
+  telephone: phones.main.display,
+  email: emails.info,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: address.street,
+    addressLocality: "Львів",
+    postalCode: "79057",
+    addressCountry: "UA",
+  },
+  sameAs: socials.map((s) => s.url),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Programs />
+  <Curriculum />
+  <Day />
+  <Campus />
+  <Logistics />
+  <Admission />
+  <Support />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <CallBar />
+  </Fragment>
+</Base>

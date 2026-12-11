@@ -1,0 +1,134 @@
+---
+// Age line: four stage switches on one line, the online school as a parallel dashed line. Facts: C-028…C-031, C-036, C-038, C-044.
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { phones, NOTE, nb } from "../../data/site";
+
+const stages = [
+  {
+    id: "pre", big: "4–6", unit: "років", name: "Pre-school",
+    title: "Pre-school для дітей 4–6 років",
+    text: ["Двомовне середовище.", "Далі — початкова школа: НУШ і Key Stage 1–2 Cambridge."],
+    more: "Детальніше про Pre-school",
+  },
+  {
+    id: "primary", big: "1–4", unit: "класи", name: "Початкова",
+    title: "Початкова школа, 1–4 класи, 6–11 років",
+    text: ["Нова українська школа і Key Stage 1–2 Cambridge International Curriculum."],
+    more: "Детальніше про початкову школу",
+  },
+  {
+    id: "middle", big: "5–9", unit: "класи", name: "Середня",
+    title: "Середня школа, 5–9 класи",
+    text: ["Українська програма і Key Stage 3.", "Підготовка до ДПА та IGCSE."],
+    more: "Детальніше про середню школу",
+  },
+  {
+    id: "senior", big: "10–11", unit: "класи", name: "Старша",
+    title: "Старша школа, 10–11 класи",
+    text: ["Індивідуальний план навчання і підготовка до вступу в університети України, Великої Британії та Європи.", "Супровід вступу до шкіл і університетів Великої Британії."],
+    more: "Детальніше про старшу школу",
+  },
+];
+---
+<Section id="programs" rec="R-303" class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Програми за віком</h2>
+      <p>Оберіть етап, щоб побачити, за якою програмою навчається дитина.</p>
+    </div>
+
+    <div class="stages" data-stages data-active="primary">
+      <div class="stages__online">
+        <span class="stages__online-line" aria-hidden="true"></span>
+        <p class="stages__online-text"><strong>Онлайн-школа, 1–11 класи.</strong> Двомовна, з кембриджським і державним сертифікатами. <a class="text-link tnum" href={phones.online.href}>{phones.online.display}</a></p>
+      </div>
+
+      <div class="stages__track" role="group" aria-label="Етап навчання">
+        <span class="stages__rail" aria-hidden="true"><span class="stages__marker"></span></span>
+        {stages.map((s) => (
+          <button class="stage-btn" type="button" data-stage-btn={s.id} aria-pressed={s.id === "primary" ? "true" : "false"} aria-controls={`stage-${s.id}`}>
+            <span class="stage-btn__big tnum">{s.big}</span>
+            <span class="stage-btn__unit">{s.unit}</span>
+            <span class="stage-btn__name">{s.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="stages__panels">
+        {stages.map((s) => (
+          <div class="stage-panel" id={`stage-${s.id}`} data-stage-panel={s.id}>
+            <h3>{nb(s.title)}</h3>
+            <div class="stage-panel__body">
+              {s.text.map((t) => <p>{t}</p>)}
+              <FutureLink note={NOTE}>{s.more}</FutureLink>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .stages { --cols: 4; display: grid; gap: var(--sp-6); }
+  .stages__online { display: grid; gap: var(--sp-3); padding: var(--sp-4) 0; border-block: 1px solid var(--color-rule); }
+  .stages__online-line { display: block; height: 0; border-top: 3px dashed var(--color-text); }
+  .stages__online-text { color: var(--color-text); }
+  .stages__online-text .text-link { white-space: nowrap; }
+
+  .stages__track { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); padding-top: var(--sp-6); }
+  .stages__rail { position: absolute; top: 0; left: 0; right: 0; height: var(--line-thin); background: var(--color-text); border-radius: var(--line-thin); }
+  .stages__marker {
+    position: absolute; top: 50%; left: 0; width: 25%; height: var(--line-prog); border-radius: var(--line-prog);
+    background: var(--color-accent); transform: translate(calc(var(--i, 1) * 100%), -50%);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .stages[data-active="pre"] { --i: 0; }
+  .stages[data-active="primary"] { --i: 1; }
+  .stages[data-active="middle"] { --i: 2; }
+  .stages[data-active="senior"] { --i: 3; }
+  .stages:not(.is-enhanced) .stages__marker { display: none; }
+
+  .stage-btn {
+    display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--sp-2); row-gap: var(--sp-1);
+    min-height: 96px; padding: var(--sp-4); text-align: left;
+    border: 2px solid var(--color-rule-strong); border-radius: var(--radius);
+    background: var(--color-bg); color: var(--color-text); font: inherit; cursor: pointer;
+    transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .stage-btn:hover { border-color: var(--color-text); }
+  .stage-btn:active { transform: translateY(1px); }
+  .stage-btn[aria-pressed="true"] { border-color: var(--color-text); border-width: 3px; background: var(--color-surface); }
+  .stage-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .stage-btn__big { font: 800 var(--fs-xl)/1 var(--font-display); }
+  .stage-btn__unit { font-size: var(--fs-xs); color: var(--color-muted); }
+  .stage-btn__name { grid-column: 1 / -1; font-weight: 400; }
+  .stage-btn[aria-pressed="true"] .stage-btn__name { font-weight: 800; }
+
+  .stages__panels { display: grid; gap: var(--sp-8); }
+  .stage-panel { display: grid; gap: var(--sp-4); padding-top: var(--sp-4); }
+  .stage-panel[hidden] { display: none; }
+  .stage-panel__body { display: grid; gap: var(--sp-3); justify-items: start; max-width: 38em; font-size: var(--fs-md); line-height: 1.5; }
+  .stage-panel__body :global(.future-link) { font-size: var(--fs-base); margin-top: var(--sp-2); }
+  :global(.js) .stage-panel { opacity: 0; transition: opacity var(--dur) var(--ease-out); }
+  :global(.js) .stage-panel.is-in { opacity: 1; }
+  .stages:not(.is-enhanced) .stage-panel { opacity: 1; }
+
+  @media (min-width: 768px) {
+    .stages__track { grid-template-columns: repeat(4, 1fr); gap: 0; padding-top: 0; }
+    .stages__rail { top: 0; }
+    .stage-btn { border-width: 0 0 0 1px; border-color: var(--color-rule); border-radius: 0; min-height: 132px; padding: var(--sp-8) var(--sp-4) var(--sp-4); background: transparent; }
+    .stage-btn:first-of-type { border-left: 0; padding-left: 0; }
+    .stage-btn:hover { background: var(--color-surface); }
+    .stage-btn[aria-pressed="true"] { border-width: 0 0 0 1px; border-color: var(--color-rule); background: transparent; }
+    .stage-btn:first-of-type[aria-pressed="true"] { border-left: 0; }
+    .stages__online { grid-template-columns: repeat(4, 1fr); border: 0; padding: 0; column-gap: 0; }
+    .stages__online-line { grid-column: 2 / 5; grid-row: 2; margin-top: var(--sp-2); }
+    .stages__online-text { grid-column: 2 / 5; grid-row: 1; padding-left: var(--sp-4); }
+    .stage-panel { grid-template-columns: 5fr 7fr; gap: var(--gap); padding-top: var(--sp-8); border-top: 1px solid var(--color-rule); }
+  }
+  @media (min-width: 1100px) {
+    .stage-btn__big { font-size: var(--fs-xl); }
+  }
+</style>

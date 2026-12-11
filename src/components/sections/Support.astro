@@ -1,0 +1,62 @@
+---
+// Three offers of different weight. Facts: C-013, C-005 (charity programme + contacts), C-012, C-041 (grants), C-042 (scholarship), C-046.
+// Grant test dates for 2027 are a client decision: shown as «уточніть за телефоном».
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import Icon from "../Icon.astro";
+import { phones, emails, NOTE } from "../../data/site";
+---
+<Section id="support" rec="R-312,R-310" class="section support">
+  <div class="container">
+    <h2 class="support__title">Гранти, стипендії, програма для дітей захисників</h2>
+    <div class="support__grid">
+      <article class="heroes">
+        <h3>Безкоштовне навчання для 100 дітей загиблих, зниклих і поранених захисників</h3>
+        <p class="heroes__text">Благодійний фонд при школі: державний стандарт і Cambridge, харчування, психологічна підтримка, гуртки і безкоштовний інтернат поруч зі школою.</p>
+        <div class="heroes__contacts">
+          <a class="btn btn--secondary" href={phones.charity.href}><Icon name="phone" size={20} /><span class="tnum">{phones.charity.display}</span></a>
+          <a class="btn btn--secondary" href={`mailto:${emails.apply}`}><Icon name="mail" size={20} /><span>{emails.apply}</span></a>
+        </div>
+        <FutureLink note={NOTE}>Умови благодійної програми</FutureLink>
+      </article>
+
+      <div class="offers">
+        <div class="offer">
+          <h3>Гранти меценатів на річне навчання</h3>
+          <p>За результатами тестування. Дати наступного тестування — уточніть за телефоном <a class="text-link tnum" href={phones.main.href}>{phones.main.display}</a>.</p>
+        </div>
+        <div class="offer">
+          <h3>Стипендія £500 на рік</h3>
+          <p>Для учнів з досягненнями в спорті, творчості, науці.</p>
+        </div>
+        <p class="offers__note">У кожному класі є учні, які навчаються безкоштовно завдяки британським меценатам. <FutureLink note={NOTE}>Стати меценатом</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.support) { background: var(--color-surface); }
+  .support__title { margin-bottom: var(--sp-8); max-width: 20em; }
+  .support__grid { display: grid; gap: var(--sp-8); }
+  .heroes { display: grid; gap: var(--sp-6); justify-items: start; padding: var(--sp-6); background: var(--color-bg); border-top: 6px solid var(--color-text); border-radius: var(--radius); }
+  .heroes h3 { font-size: var(--fs-lg); line-height: 1.08; }
+  .support__grid > * { min-width: 0; }
+  .heroes__contacts .btn span { overflow-wrap: anywhere; }
+  .heroes__text { font-size: var(--fs-md); line-height: 1.5; max-width: 34em; }
+  .heroes__contacts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+  .heroes__contacts .btn { white-space: normal; text-align: left; }
+  .offers { display: grid; align-content: start; }
+  .offer { display: grid; gap: var(--sp-2); padding-block: var(--sp-6); border-bottom: 1px solid var(--color-rule-strong); }
+  .offer:first-child { padding-top: 0; }
+  .offer h3 { font-size: var(--fs-lg); }
+  .offers__note { padding-top: var(--sp-6); color: var(--color-muted); }
+  .offers__note :global(.future-link) { margin-left: var(--sp-1); }
+  @media (min-width: 900px) {
+    .support__title { margin-bottom: var(--sp-12); }
+    .support__grid { grid-template-columns: 7fr 5fr; gap: var(--gap); }
+    .heroes { padding: var(--sp-12); }
+    .heroes h3 { font-size: var(--fs-xl); line-height: 1.04; }
+    .offers { padding-left: var(--sp-8); }
+  }
+</style>

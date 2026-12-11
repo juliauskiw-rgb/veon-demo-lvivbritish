@@ -1,0 +1,12 @@
+---
+// A future page that is not built in the demo yet (menu item, button, card, footer link).
+// Renders an inactive element with a short note instead of a link: never point it to the client's current site.
+// variant "button": a disabled-looking action (e.g. the online application) that sits next to a real contact.
+interface Props { note: string; class?: string; variant?: "link" | "button"; }
+const { note, class: cls, variant = "link" } = Astro.props;
+---
+<span class:list={["future-link", `future-link--${variant}`, cls]} role="link" aria-disabled="true" tabindex="0">
+  <slot />
+  <span class="future-link__note" aria-hidden="true">{note}</span>
+  <span class="visually-hidden">({note})</span>
+</span>

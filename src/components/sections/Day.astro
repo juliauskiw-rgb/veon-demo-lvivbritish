@@ -1,0 +1,52 @@
+---
+// Typographic block, no timeline. Facts: C-025 (full day, support), C-035 (clubs), C-009 (pool 25 m).
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { NOTE } from "../../data/site";
+
+const clubs = ["плавання", "водне поло", "синхронне плавання", "гольф", "теніс", "скелелазіння", "IT", "LEGO", "драма", "фортепіано"];
+---
+<Section id="day" rec="R-303" class="section">
+  <div class="container day">
+    <div class="day__time">
+      <h2><span class="day__label">Повний день</span> <span class="day__hours tnum">08:00–19:00</span></h2>
+      <p class="day__text">Навчання за двома програмами, гуртки, басейн, психологічний, медичний і тьюторський супровід.</p>
+    </div>
+
+    <div class="day__clubs">
+      <h3>Понад 30 гуртків для 5–18 років</h3>
+      <ul class="clubs" aria-label="Гуртки, приклади">
+        {clubs.map((c) => <li>{c}</li>)}
+        <li class="clubs__more">та інші</li>
+      </ul>
+      <FutureLink note={NOTE}>Усі гуртки</FutureLink>
+      <figure class="slot day__slot" data-slot="day-students" aria-label="Місце для фото: учні на заняттях">
+        <p class="slot__fact"><span class="slot__big">Басейн 25 м</span> плавання, водне поло, синхронне плавання</p>
+        <figcaption class="slot__caption">зображення клієнта</figcaption>
+      </figure>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .day { display: grid; gap: var(--sp-12); }
+  .day__label { display: block; font-size: var(--fs-lg); font-weight: 700; margin-bottom: var(--sp-2); }
+  .day__hours { display: block; font-size: var(--fs-xxl); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .day__text { margin-top: var(--sp-6); font-size: var(--fs-md); line-height: 1.5; max-width: 26em; }
+  .day__slot { width: 100%; max-width: 22rem; aspect-ratio: 4 / 3; margin-top: var(--sp-6); }
+
+  .day__clubs { display: grid; gap: var(--sp-6); align-content: start; justify-items: start; }
+  .clubs { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-1) 0; font: 700 var(--fs-lg)/1.2 var(--font-display); }
+  .clubs li:not(:last-child)::after { content: ","; margin-right: 0.35em; }
+  .clubs li:nth-child(odd) { color: var(--color-text); }
+  .clubs li:nth-child(even) { color: var(--color-muted); }
+  .clubs__more { color: var(--color-muted); font-weight: 400; }
+
+  @media (min-width: 900px) {
+    .day { grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: start; }
+    .day__clubs { grid-template-columns: 1fr 20rem; column-gap: var(--sp-8); padding-top: var(--sp-12); padding-left: var(--sp-8); border-left: 1px solid var(--color-rule); }
+    .day__clubs > :not(.day__slot) { grid-column: 1; }
+    .day__slot { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; aspect-ratio: 4 / 5; }
+    .clubs { font-size: var(--fs-lg); row-gap: var(--sp-2); }
+  }
+</style>

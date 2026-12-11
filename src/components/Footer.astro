@@ -1,0 +1,37 @@
+---
+// Light surface, red and blue line-ends on top, 3 zones. Facts: C-002, C-044, C-033, socials[] confirmed.
+import FutureLink from "./FutureLink.astro";
+import { legalName, phones, socials, NOTE } from "../data/site";
+const sections = ["Навчання", "Вступ", "Життя школи", "Про школу", "Контакти"];
+const services = [phones.pool, phones.camp, phones.cafe];
+---
+<footer class="site-footer">
+  <div class="site-footer__lines" aria-hidden="true"><span></span><span></span></div>
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#top" class="site-footer__logo" aria-label="Lviv British School — на початок сторінки">
+        <img src="/brand/logo-LBS-dark-trim.png" alt="Lviv British School" width="334" height="28" />
+      </a>
+      <p>{legalName}</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Розділи сайту">
+      <p class="site-footer__h">Розділи сайту</p>
+      <ul>
+        {sections.map((s) => <li><FutureLink note={NOTE}>{s}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <div class="site-footer__services">
+      <p class="site-footer__h">Послуги школи</p>
+      <ul>
+        {services.map((p) => <li><span>{p.label}{p.label === "Шкільне кафе" ? ", Пн–Пт 8:00–19:00" : ""}</span> <a class="tnum" href={p.href}>{p.display}</a></li>)}
+      </ul>
+    </div>
+    <div class="site-footer__social">
+      <p class="site-footer__h">Ми в соцмережах</p>
+      <ul>
+        {socials.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom"><p>© 2026 Lviv British School</p></div>
+</footer>

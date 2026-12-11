@@ -1,0 +1,55 @@
+---
+// Surface band, 7/5: client image slot with a fact + three fact groups of different weight. Facts: C-009.
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { NOTE } from "../../data/site";
+---
+<Section id="campus" rec="R-308,R-501" class="section campus">
+  <div class="container">
+    <h2 class="campus__title">Кампус і безпека</h2>
+    <div class="campus__grid">
+      <figure class="slot campus__slot" data-slot="campus-aerial" aria-label="Місце для фото: кампус з висоти">
+        <p class="slot__fact"><span class="slot__big">Понад 1 га</span> територія і триповерховий корпус</p>
+        <figcaption class="slot__caption">зображення клієнта</figcaption>
+      </figure>
+
+      <div class="campus__facts">
+        <div class="fact-group fact-group--lead">
+          <h3>Безпека</h3>
+          <ul>
+            <li>Укриття на 500 дітей</li>
+            <li>Охорона Нацполіції</li>
+            <li>Понад 100 камер</li>
+          </ul>
+        </div>
+        <div class="fact-group">
+          <h3>Спорт</h3>
+          <p>Басейн 25 м, 2 тенісні корти, футбольне поле, скеледром, спортзал</p>
+        </div>
+        <div class="fact-group">
+          <h3>Навчання і творчість</h3>
+          <p>STEM-кімната, майстерня, актова зала, їдальня</p>
+        </div>
+        <FutureLink note={NOTE}>Кампус і басейн</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.campus) { background: var(--color-surface); }
+  .campus__title { margin-bottom: var(--sp-8); }
+  .campus__grid { display: grid; gap: var(--sp-12); }
+  .campus__slot { aspect-ratio: 3 / 2; }
+  .campus__facts { display: grid; gap: var(--sp-8); align-content: start; justify-items: start; }
+  .fact-group { display: grid; gap: var(--sp-2); }
+  .fact-group h3 { font-size: var(--fs-md); }
+  .fact-group p { font-size: var(--fs-base); }
+  .fact-group--lead h3 { font-size: var(--fs-lg); }
+  .fact-group--lead ul { list-style: none; display: grid; gap: var(--sp-1); font: 800 var(--fs-xl)/1.05 var(--font-display); }
+  @media (min-width: 900px) {
+    .campus__grid { grid-template-columns: 7fr 5fr; gap: var(--gap); align-items: start; }
+    .campus__facts { padding-left: var(--sp-8); }
+    .campus__title { margin-bottom: var(--sp-12); }
+  }
+</style>

@@ -1,0 +1,129 @@
+/* Hallmark · shape: line-diagram · genre: modern-minimal · theme: custom · job: join · idea: "Усі лінії сходяться на Чупринки, 130: маршрути ведуть у школу, звідти поруч ідуть НУШ і Cambridge до двох документів" · vibe: "точна британська схема, індиго і червоний"
+ * paper: #FAFAFD · accent: #C8102E · display: Sofia Sans Condensed · body: Sofia Sans · hero: заголовок на всю ширину над смугою-схемою маршрутів і двох програм · nav: wordmark-left, anchors, phone-as-text + call button · footer: light surface, two line-ends, 3 zones · imagery: none (2 client slots with facts) · signature: червона станція «Чупринки, 130» і пара ліній НУШ/Cambridge
+ * axes: light/display-condensed/chromatic-red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: photography, no client photos — two labelled client slots carry typographic facts instead of stock */
+/* Hallmark · waiver 81: client photos are absent; the two slots (day 4:5, campus 3:2) carry a typographic fact and the caption «зображення клієнта» by the approved concept (demo.md §6) */
+/* Hallmark · waiver 39b: stage switches in #programs are segments of the age line (concept: buttons with aria-pressed, large age figure), not marketing CTAs */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). One token system for the whole page. */
+@font-face {
+  font-family: "Sofia Sans Condensed";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Sofia Sans Condensed";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/sofia-sans-condensed-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/sofia-sans-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/sofia-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-adjusted fallbacks: keep line breaks close to the web fonts while they load (CLS 0). */
+@font-face {
+  font-family: "Sofia Sans Condensed Fallback";
+  src: local("Arial Narrow"), local("Roboto Condensed"), local("Arial");
+  size-adjust: 82%;
+  ascent-override: 112%;
+  descent-override: 26%;
+}
+@font-face {
+  font-family: "Sofia Sans Fallback";
+  src: local("Arial"), local("Helvetica"), local("Roboto");
+  size-adjust: 94%;
+  ascent-override: 100%;
+  descent-override: 24%;
+}
+
+:root {
+  /* colour roles */
+  --color-bg: #FAFAFD;
+  --color-surface: #EEEFF7;
+  --color-text: #17163A;
+  --color-muted: #4F5070;
+  --color-brand-dark: #23205C;
+  --color-accent: #C8102E;
+  --color-accent-hover: #A50D26;
+  --color-accent-ink: #FAFAFD;
+  --color-nush: #2B5BB5;
+  --color-on-dark: #FAFAFD;
+  --color-nush-on-dark: #7FA2E8;
+  --color-cam-on-dark: #FF6B7F;
+  --color-muted-on-dark: #B9BAD6;
+  --color-rule: rgb(23 22 58 / 0.12);
+  --color-rule-strong: rgb(23 22 58 / 0.28);
+  --color-rule-on-dark: rgb(250 250 253 / 0.18);
+  --color-focus: #2B5BB5;
+
+  /* type */
+  --font-display: "Sofia Sans Condensed", "Sofia Sans Condensed Fallback", "Arial Narrow", sans-serif;
+  --font-body: "Sofia Sans", "Sofia Sans Fallback", Arial, sans-serif;
+  --fs-xs: 0.9375rem;                                   /* 15 */
+  --fs-base: 1.0625rem;                                 /* 17 */
+  --fs-md: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); /* 19–22 */
+  --fs-lg: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);        /* 24–32 */
+  --fs-xl: clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem);     /* 34–56 */
+  --fs-xxl: clamp(2.625rem, 1.25rem + 5.1vw, 6rem);     /* 42–96 */
+  --lh-tight: 1.02;
+  --lh-head: 1.08;
+  --lh-body: 1.55;
+
+  /* space: 4/8 scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+  --sp-40: 10rem;
+  --section-y: clamp(3.5rem, 2rem + 6.5vw, 9rem);
+  --section-y-lg: clamp(5rem, 2.8rem + 8vw, 10rem);
+
+  /* layout */
+  --container: 1360px;
+  --space: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
+  --gap: clamp(1rem, 0.8rem + 0.6vw, 1.5rem);
+  --header-h: 56px;
+  --bar-h: 56px;
+  --tap: 44px;
+  --btn-h: 52px;
+  --radius: 4px;
+
+  /* lines of the diagram */
+  --line-thin: 3px;
+  --line-prog: 10px;
+  --ring: 4px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-micro: 150ms;
+  --dur-fast: 200ms;
+  --dur: 250ms;
+  --dur-reveal: 700ms;
+  --dur-draw: 900ms;
+}
+@media (min-width: 1100px) {
+  :root { --header-h: 72px; }
+}
