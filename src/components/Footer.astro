@@ -10,7 +10,7 @@ const services = [phones.pool, phones.camp, phones.cafe];
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a href="#top" class="site-footer__logo" aria-label="Lviv British School — на початок сторінки">
-        <img src="/brand/logo-LBS-dark-trim.png" alt="Lviv British School" width="334" height="28" />
+        <img src={`${import.meta.env.BASE_URL}brand/logo-LBS-dark-trim.png`} alt="Lviv British School" width="334" height="28" />
       </a>
       <p>{legalName}</p>
     </div>
